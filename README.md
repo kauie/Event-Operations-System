@@ -1,2 +1,2 @@
 # Event-Operations-System
-a data structure algorithm project
+Java final project for ticket inventory, attendee registration, general and VIP admission, venue navigation, and incident logging.
