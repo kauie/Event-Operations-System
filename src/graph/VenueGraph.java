@@ -78,7 +78,11 @@ public class VenueGraph {
     public ArrayList<String> breadthFirstRoute(String startZone, String destinationZone) {
         HashMap<String, String> previousZone = new HashMap<>();
         traverseBreadthFirst(startZone, previousZone);
+        return buildRoute(destinationZone, previousZone);
+    }
 
+    private ArrayList<String> buildRoute(
+            String destinationZone, HashMap<String, String> previousZone) {
         ArrayList<String> route = new ArrayList<>();
 
         if (previousZone.containsKey(destinationZone) == false) {
@@ -124,5 +128,63 @@ public class VenueGraph {
                 visitDepthFirst(nextZone, visited, visitOrder);
             }
         }
+    }
+	    public ArrayList<String> crowdAwareRoute(
+            String startZone, String destinationZone, HashMap<String, Integer> crowdLevels) {
+        if (neighbors.containsKey(startZone) == false
+                || neighbors.containsKey(destinationZone) == false) {
+            return new ArrayList<>();
+        }
+
+        HashMap<String, Integer> bestCosts = new HashMap<>();
+        HashMap<String, String> previousZone = new HashMap<>();
+        HashSet<String> checkedZones = new HashSet<>();
+
+        bestCosts.put(startZone, 0);
+        previousZone.put(startZone, null);
+
+        while (true) {
+            String currentZone = findLowestCostZone(bestCosts, checkedZones);
+
+            if (currentZone == null) {
+                return new ArrayList<>();
+            }
+
+            if (currentZone.equals(destinationZone)) {
+                return buildRoute(destinationZone, previousZone);
+            }
+
+            checkedZones.add(currentZone);
+            int currentCost = bestCosts.get(currentZone);
+
+            for (String nextZone : neighbors.get(currentZone)) {
+                int crowdLevel = crowdLevels.getOrDefault(nextZone, 0);
+                int newCost = currentCost + RouteHeuristic.entryCost(crowdLevel);
+                Integer oldCost = bestCosts.get(nextZone);
+
+                // Save this route when it improves the score.
+                if (oldCost == null || newCost < oldCost) {
+                    bestCosts.put(nextZone, newCost);
+                    previousZone.put(nextZone, currentZone);
+                }
+            }
+        }
+    }
+
+    private String findLowestCostZone(
+            HashMap<String, Integer> bestCosts, HashSet<String> checkedZones) {
+        String lowestCostZone = null;
+        int lowestCost = Integer.MAX_VALUE;
+
+        for (String zone : bestCosts.keySet()) {
+            int cost = bestCosts.get(zone);
+
+            if (checkedZones.contains(zone) == false && cost < lowestCost) {
+                lowestCostZone = zone;
+                lowestCost = cost;
+            }
+        }
+
+        return lowestCostZone;
     }
 }
