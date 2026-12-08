@@ -129,7 +129,8 @@ public class VenueGraph {
             }
         }
     }
-	    public ArrayList<String> crowdAwareRoute(
+
+    public ArrayList<String> crowdAwareRoute(
             String startZone, String destinationZone, HashMap<String, Integer> crowdLevels) {
         if (neighbors.containsKey(startZone) == false
                 || neighbors.containsKey(destinationZone) == false) {
@@ -154,6 +155,7 @@ public class VenueGraph {
                 return buildRoute(destinationZone, previousZone);
             }
 
+            // This zone has the lowest total cost so far, so we can mark it as checked.
             checkedZones.add(currentZone);
             int currentCost = bestCosts.get(currentZone);
 
