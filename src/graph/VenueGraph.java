@@ -2,6 +2,7 @@ package graph;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 
 public class VenueGraph {
     private final HashMap<String, ArrayList<String>> neighbors = new HashMap<>();
@@ -99,5 +100,29 @@ public class VenueGraph {
         }
 
         return route;
+    }
+
+    public ArrayList<String> depthFirstOrder(String startZone) {
+        ArrayList<String> visitOrder = new ArrayList<>();
+        HashSet<String> visited = new HashSet<>();
+
+        if (neighbors.containsKey(startZone)) {
+            visitDepthFirst(startZone, visited, visitOrder);
+        }
+
+        return visitOrder;
+    }
+
+    private void visitDepthFirst(
+            String currentZone, HashSet<String> visited, ArrayList<String> visitOrder) {
+        visited.add(currentZone);
+        visitOrder.add(currentZone);
+
+        for (String nextZone : neighbors.get(currentZone)) {
+            if (visited.contains(nextZone) == false) {
+                // Explore this branch before trying the next neighbor.
+                visitDepthFirst(nextZone, visited, visitOrder);
+            }
+        }
     }
 }
