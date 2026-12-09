@@ -8,16 +8,19 @@ import model.Event;
 
 public class EventMenu {
     public static void main(String[] args) {
+        Event[] events = createDemoEvents();
+        Scanner input = new Scanner(System.in);
+        showMenu(input, events);
+        input.close();
+    }
+
+    static Event[] createDemoEvents() {
         // Start with unsorted records to demonstrate the binary search check.
-        Event[] events = {
+        return new Event[] {
             new Event("E03", "Music Night", "2026-12-13", "Hall", 120),
             new Event("E01", "Art Fair", "2026-12-11", "Lobby", 80),
             new Event("E02", "Food Fest", "2026-12-12", "Patio", 100)
         };
-
-        Scanner input = new Scanner(System.in);
-        showMenu(input, events);
-        input.close();
     }
 
     public static void showMenu(Scanner input, Event[] events) {
@@ -27,7 +30,7 @@ public class EventMenu {
             System.out.println("2. Find an event (Sequential Search)");
             System.out.println("3. Find an event (Iterative Binary Search)");
             System.out.println("4. Find an event (Recursive Binary Search)");
-            System.out.println("0. Exit event menu");
+            System.out.println("0. Go back");
             System.out.print("Choose an option: ");
 
             if (input.hasNextLine() == false) {
