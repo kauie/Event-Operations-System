@@ -2,20 +2,16 @@ package model;
 
 public enum AttendeeType {
     VIP(1),
-    PRIORITY(2),     
+    PRIORITY(2),
     GENERAL(3);
 
-    private final int priorityLevel;
+    private final int priority;
 
-    AttendeeType(int priorityLevel) {
-        this.priorityLevel = priorityLevel;
+    AttendeeType(int priority) {
+        this.priority = priority;
     }
 
-    public int getPriorityLevel() {
-        return priorityLevel;
-    }
-
-    public boolean usesPriorityLine() {
-        return this != GENERAL;
+    public int getPriority() {
+        return priority;
     }
 }

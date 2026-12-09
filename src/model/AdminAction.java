@@ -1,25 +1,49 @@
 package model;
 
 public class AdminAction {
-    public enum Type { REGISTER, CANCEL }
 
-    private final Type type;
-    private final Attendee attendee;
+    private final String type;
+    private final String target;
+    private final Object previousValue;
 
-    public AdminAction(Type type, Attendee attendee) {
-        if (type == null || attendee == null) {
-            throw new IllegalArgumentException("Type and attendee are required.");
+    public AdminAction(String type, String target,
+                       Object previousValue) {
+
+        if (type == null || type.isBlank()) {
+            throw new IllegalArgumentException(
+                "Action type cannot be empty."
+            );
         }
+
+        if (target == null || target.isBlank()) {
+            throw new IllegalArgumentException(
+                "Action target cannot be empty."
+            );
+        }
+
         this.type = type;
-        this.attendee = attendee;
+        this.target = target;
+        this.previousValue = previousValue;
     }
 
-    public Type getType() { return type; }
-    public Attendee getAttendee() { return attendee; }
+    public String getType() {
+        return type;
+    }
+
+    public String getTarget() {
+        return target;
+    }
+
+    public Object getPreviousValue() {
+        return previousValue;
+    }
 
     @Override
     public String toString() {
-        return type + " " + attendee.getName();
+        return "AdminAction{" +
+                "type='" + type + '\'' +
+                ", target='" + target + '\'' +
+                ", previousValue=" + previousValue +
+                '}';
     }
-
 }
