@@ -5,32 +5,22 @@ import graph.VenueGraph;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
+import model.Incident;
 
 public class Main {
     public static void main(String[] args) {
-        // Build two routes from Gate to Hall for the demo.
-        VenueGraph venue = new VenueGraph();
-        venue.addZone("Gate");
-        venue.addZone("Lobby");
-        venue.addZone("Cafe");
-        venue.addZone("Patio");
-        venue.addZone("Hall");
-
-        venue.connectZones("Gate", "Lobby");
-        venue.connectZones("Lobby", "Hall");
-        venue.connectZones("Gate", "Cafe");
-        venue.connectZones("Cafe", "Patio");
-        venue.connectZones("Patio", "Hall");
-
+        VenueGraph venue = createDemoVenue();
+        IncidentQueue incidents = new IncidentQueue();
         Scanner input = new Scanner(System.in);
-        boolean running = true;
+        int nextIncidentNumber = 1;
 
-        // Keep showing the menu until the user exits.
-        while (running == true) {
+        while (true) {
             System.out.println();
             System.out.println("1. Show BFS visit order");
             System.out.println("2. Show DFS visit order");
             System.out.println("3. Suggest a crowd-aware route");
+            System.out.println("4. Log an incident");
+            System.out.println("5. Handle the next incident");
             System.out.println("0. Exit");
             System.out.print("Choose an option: ");
 
@@ -46,20 +36,42 @@ public class Main {
                 System.out.println(venue.depthFirstOrder("Gate"));
             } else if (choice.equals("3")) {
                 showCrowdAwareRoute(venue);
+            } else if (choice.equals("4")) {
+                // Use a new ID after each successfully logged report.
+                if (logIncident(input, incidents, "INC-" + nextIncidentNumber)) {
+                    nextIncidentNumber++;
+                }
+            } else if (choice.equals("5")) {
+                handleNextIncident(incidents);
             } else if (choice.equals("0")) {
-                running = false;
+                break;
             } else {
-                System.out.println("Please enter 0, 1, 2, or 3.");
+                System.out.println("Please enter a number from 0 to 5.");
             }
         }
 
         input.close();
     }
 
+    private static VenueGraph createDemoVenue() {
+        // Build two routes from Gate to Hall.
+        VenueGraph venue = new VenueGraph();
+        venue.addZone("Gate");
+        venue.addZone("Lobby");
+        venue.addZone("Cafe");
+        venue.addZone("Patio");
+        venue.addZone("Hall");
+
+        venue.connectZones("Gate", "Lobby");
+        venue.connectZones("Lobby", "Hall");
+        venue.connectZones("Gate", "Cafe");
+        venue.connectZones("Cafe", "Patio");
+        venue.connectZones("Patio", "Hall");
+        return venue;
+    }
+
     private static void showCrowdAwareRoute(VenueGraph venue) {
         HashMap<String, Integer> crowdLevels = new HashMap<>();
-
-        // Set a sample crowd level so the demo can show why the route changes.
         crowdLevels.put("Lobby", 3);
 
         ArrayList<String> shortestRoute = venue.breadthFirstRoute("Gate", "Hall");
@@ -68,5 +80,45 @@ public class Main {
         System.out.println("Shortest by walkways: " + shortestRoute);
         System.out.println("Crowd-aware route: " + quietRoute);
         System.out.println("Crowd-aware score: " + RouteHeuristic.routeCost(quietRoute, crowdLevels));
+    }
+
+    private static boolean logIncident(Scanner input, IncidentQueue incidents, String id) {
+        String zone = readLine(input, "Zone: ");
+        String description = readLine(input, "Description: ");
+        String severity = readLine(input, "Severity (Critical, High, Medium, Low): ");
+        String time = readLine(input, "Report time (for example 2026-12-09T09:30): ");
+
+        try {
+            // The model checks required fields, and the queue checks severity and time.
+            Incident incident = new Incident(id, zone, description, severity, time);
+            incidents.addIncident(incident);
+            System.out.println("Logged " + id + ".");
+            return true;
+        } catch (IllegalArgumentException error) {
+            System.out.println(error.getMessage());
+            return false;
+        }
+    }
+
+    private static void handleNextIncident(IncidentQueue incidents) {
+        // The queue picks which report should be handled first.
+        Incident incident = incidents.nextIncident();
+
+        if (incident == null) {
+            System.out.println("No incidents are waiting.");
+        } else {
+            System.out.println("Handling " + incident.getId() + " (" + incident.getSeverity() + ")"
+                    + " at " + incident.getZoneId() + ": " + incident.getDescription());
+        }
+    }
+
+    private static String readLine(Scanner input, String prompt) {
+        System.out.print(prompt);
+
+        if (input.hasNextLine() == false) {
+            return "";
+        }
+
+        return input.nextLine().trim();
     }
 }
