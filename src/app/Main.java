@@ -5,12 +5,18 @@ import graph.VenueGraph;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
+import model.Attendee;
+import model.Event;
 import model.Incident;
 
 public class Main {
     public static void main(String[] args) {
         VenueGraph venue = createDemoVenue();
         IncidentQueue incidents = new IncidentQueue();
+        Event[] events = EventMenu.createDemoEvents();
+        Attendee[] attendees = AttendeeMenu.createDemoAttendees();
+        TicketMenu tickets = new TicketMenu();
+        AdmissionMenu admission = new AdmissionMenu();
         Scanner input = new Scanner(System.in);
         int nextIncidentNumber = 1;
 
@@ -21,6 +27,11 @@ public class Main {
             System.out.println("3. Suggest a crowd-aware route");
             System.out.println("4. Log an incident");
             System.out.println("5. Handle the next incident");
+            System.out.println("6. Manage events");
+            System.out.println("7. Manage attendees");
+            System.out.println("8. Manage tickets");
+            System.out.println("9. Manage admission");
+            System.out.println("10. Register an attendee");
             System.out.println("0. Exit");
             System.out.print("Choose an option: ");
 
@@ -43,10 +54,25 @@ public class Main {
                 }
             } else if (choice.equals("5")) {
                 handleNextIncident(incidents);
+            } else if (choice.equals("6")) {
+                // Share the app's input and keep the same event records between visits.
+                EventMenu.showMenu(input, events);
+            } else if (choice.equals("7")) {
+                // Keep attendee records in the same array between menu visits.
+                AttendeeMenu.showMenu(input, attendees);
+            } else if (choice.equals("8")) {
+                // Share the main menu's input and keep the same ticket tree.
+                tickets.showMenu(input);
+            } else if (choice.equals("9")) {
+                // Use the same attendees that the record menu displays.
+                admission.showMenu(input, attendees);
+            } else if (choice.equals("10")) {
+                // Keep the updated records for both search and admission.
+                attendees = AttendeeMenu.registerAttendee(input, attendees);
             } else if (choice.equals("0")) {
                 break;
             } else {
-                System.out.println("Please enter a number from 0 to 5.");
+                System.out.println("Please enter a number from 0 to 10.");
             }
         }
 
