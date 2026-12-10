@@ -4,7 +4,14 @@ Team 11's Java console app for venue navigation, event and attendee records, tic
 
 ## Run the app
 
-Use JDK 11 or newer. Open PowerShell in the root of your Git clone and run:
+Use Git and JDK 11 or newer. Open PowerShell in the folder where you want to save the project, then run:
+
+```powershell
+git clone https://github.com/kauie/Event-Operations-System.git
+cd Event-Operations-System
+```
+
+Compile and run the app from that folder:
 
 ```powershell
 $sources = git ls-files -- '*.java'
