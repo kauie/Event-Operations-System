@@ -21,7 +21,7 @@ public class Main {
         Event[] events = EventMenu.createDemoEvents();
         Attendee[] attendees = AttendeeMenu.createDemoAttendees();
         TicketMenu tickets = new TicketMenu();
-        AdmissionMenu admission = new AdmissionMenu();
+        AdmissionMenu admission = new AdmissionMenu(tickets);
         Scanner input = new Scanner(System.in);
         int nextIncidentNumber = 1;
 
@@ -74,7 +74,7 @@ public class Main {
                 admission.showMenu(input, attendees);
             } else if (choice.equals("10")) {
                 // Keep the updated records for both search and admission.
-                attendees = AttendeeMenu.registerAttendee(input, attendees);
+                attendees = AttendeeMenu.registerAttendee(input, attendees, tickets);
             } else if (choice.equals("11")) {
                 // Run the same benchmark that can be launched from PowerShell.
                 System.out.println("Running the sorting benchmark. This may take a moment.");

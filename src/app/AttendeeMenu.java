@@ -20,7 +20,8 @@ class AttendeeMenu {
         menu.showMenu(input, attendees);
     }
 
-    static Attendee[] registerAttendee(Scanner input, Attendee[] attendees) {
+    static Attendee[] registerAttendee(
+            Scanner input, Attendee[] attendees, TicketMenu tickets) {
         String id = readLine(input, "Attendee ID (for example 4): ").toUpperCase(Locale.ROOT);
         if (id.isEmpty()) {
             System.out.println("Attendee ID is required.");
@@ -40,14 +41,23 @@ class AttendeeMenu {
             return attendees;
         }
 
-        String ticketId = readLine(input, "Ticket ID (for example 4): ").toUpperCase(Locale.ROOT);
-        if (ticketId.isEmpty()) {
+        String ticketInput = readLine(input, "Ticket ID (for example 4): ");
+        if (ticketInput.isEmpty()) {
             System.out.println("Ticket ID is required.");
             return attendees;
         }
 
+        int ticketNumber = tickets.findExistingTicketId(ticketInput);
+        if (ticketNumber == 0) {
+            System.out.println("Ticket ID " + ticketInput + " was not found in inventory.");
+            return attendees;
+        }
+
+        // Store the numeric ID in a standard form so 04 and 4 count as one ticket.
+        String ticketId = Integer.toString(ticketNumber);
+
         for (Attendee attendee : attendees) {
-            if (attendee.getTicketId().equalsIgnoreCase(ticketId)) {
+            if (attendee.getTicketId().equals(ticketId)) {
                 System.out.println("That ticket ID is already assigned to an attendee.");
                 return attendees;
             }

@@ -121,6 +121,16 @@ public class TicketMenu {
         System.out.println(message);
     }
 
+    int findExistingTicketId(String input) {
+        // Registration and admission check the same BST as the ticket menu.
+        int ticketId = parseTicketId(input);
+
+        if (ticketId == 0 || ticketIds.search(ticketId) == false) {
+            return 0;
+        }
+        return ticketId;
+    }
+
     private int readTicketId(Scanner input) {
         System.out.print("Enter a ticket ID: ");
 
@@ -128,16 +138,23 @@ public class TicketMenu {
             return 0;
         }
 
+        int ticketId = parseTicketId(input.nextLine().trim());
+        if (ticketId == 0) {
+            System.out.println("Enter a positive whole number for the ticket ID.");
+        }
+        return ticketId;
+    }
+
+    private static int parseTicketId(String input) {
         try {
-            int ticketId = Integer.parseInt(input.nextLine().trim());
+            int ticketId = Integer.parseInt(input);
             if (ticketId > 0) {
                 return ticketId;
             }
         } catch (NumberFormatException error) {
-            // The same message below covers text and out-of-range numbers.
+            return 0;
         }
 
-        System.out.println("Enter a positive whole number for the ticket ID.");
         return 0;
     }
 }

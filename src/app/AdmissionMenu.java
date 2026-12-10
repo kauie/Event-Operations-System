@@ -11,12 +11,17 @@ import model.Attendee;
 import model.AttendeeType;
 
 class AdmissionMenu {
+    private final TicketMenu tickets;
     private final MyQueue<Attendee> generalLine = new MyQueue<>();
     private final MyMinHeap<PriorityEntry> priorityLine =
             new MyMinHeap<>(new AdmissionPriorityComparator());
     private final HashSet<String> queuedOrAdmitted = new HashSet<>();
     private final HashMap<String, MyLinkedList<String>> histories = new HashMap<>();
     private long nextArrivalOrder = 1;
+
+    AdmissionMenu(TicketMenu tickets) {
+        this.tickets = tickets;
+    }
 
     void showMenu(Scanner input, Attendee[] attendees) {
         while (true) {
@@ -55,6 +60,12 @@ class AdmissionMenu {
 
         if (queuedOrAdmitted.contains(attendee.getId())) {
             System.out.println("That attendee has already joined a line.");
+            return;
+        }
+
+        if (tickets.findExistingTicketId(attendee.getTicketId()) == 0) {
+            System.out.println("Cannot queue " + attendee.getName()
+                    + ". Ticket " + attendee.getTicketId() + " was not found.");
             return;
         }
 
@@ -137,6 +148,15 @@ class AdmissionMenu {
             attendee = generalLine.dequeue();
         } else {
             System.out.println("Nobody is waiting for admission.");
+            return;
+        }
+
+        // The ticket could have been removed while the attendee was waiting.
+        if (tickets.findExistingTicketId(attendee.getTicketId()) == 0) {
+            queuedOrAdmitted.remove(attendee.getId());
+            recordActivity(attendee.getId(), "Removed from the admission line because the ticket was missing.");
+            System.out.println("Cannot admit " + attendee.getName()
+                    + ". Ticket " + attendee.getTicketId() + " was removed. Queue again after it is restored.");
             return;
         }
 

@@ -12,6 +12,14 @@ $answers = @(
     '7', '1', '5', '4', '4', '0',
     '6', '1', '5', '4', '2', '0',
     '9', '1', '3', '1', '4', '2', '2', '3', '4', '2', '0',
+    '10', '5', 'Test Missing Ticket', '999',
+    '10', '5', 'Test Duplicate Ticket', '04',
+    '7', '2', '5', '0',
+    '9', '1', '2', '0',
+    '8', '4', '2', '0',
+    '9', '2', '1', '2', '0',
+    '8', '5', '0',
+    '9', '1', '2', '2', '0',
     '4', 'Gate', 'Spill', 'Low', '2026-12-10T09:00',
     '4', 'Lobby', 'Blocked walkway', 'High', '2026-12-10T09:30',
     '5', '5', '5', '0'
@@ -51,6 +59,17 @@ $checks = @(
             'Admitted Dina Flores (VIP).', 'Admitted John Cruz (GENERAL).',
             'Activity for Dina Flores:', 'Joined the priority admission line.',
             'Admitted to the venue.', 'Nobody is waiting for admission.')
+    }
+    @{
+        Name = 'Registration checks missing and duplicate ticket IDs'
+        Messages = @('Ticket ID 999 was not found in inventory.', 'That ticket ID is already assigned to an attendee.',
+            'No matching attendee found.')
+    }
+    @{
+        Name = 'Admission rechecks removed and restored tickets'
+        Messages = @('Queued Maria Reyes (PRIORITY).', 'Removed ticket ID 2.',
+            'Cannot admit Maria Reyes. Ticket 2 was removed.', 'Cannot queue Maria Reyes. Ticket 2 was not found.',
+            'Restored ticket ID 2.', 'Queued Maria Reyes (PRIORITY).', 'Admitted Maria Reyes (PRIORITY).')
     }
     @{
         Name = 'Incident priority and empty queue'
