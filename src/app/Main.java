@@ -15,6 +15,7 @@ public class Main {
         IncidentQueue incidents = new IncidentQueue();
         Event[] events = EventMenu.createDemoEvents();
         Attendee[] attendees = AttendeeMenu.createDemoAttendees();
+        TicketMenu tickets = new TicketMenu();
         Scanner input = new Scanner(System.in);
         int nextIncidentNumber = 1;
 
@@ -27,6 +28,7 @@ public class Main {
             System.out.println("5. Handle the next incident");
             System.out.println("6. Manage events");
             System.out.println("7. Manage attendees");
+            System.out.println("8. Manage tickets");
             System.out.println("0. Exit");
             System.out.print("Choose an option: ");
 
@@ -55,10 +57,13 @@ public class Main {
             } else if (choice.equals("7")) {
                 // Keep attendee records in the same array between menu visits.
                 AttendeeMenu.showMenu(input, attendees);
+            } else if (choice.equals("8")) {
+                // Share the main menu's input and keep the same ticket tree.
+                tickets.showMenu(input);
             } else if (choice.equals("0")) {
                 break;
             } else {
-                System.out.println("Please enter a number from 0 to 7.");
+                System.out.println("Please enter a number from 0 to 8.");
             }
         }
 
