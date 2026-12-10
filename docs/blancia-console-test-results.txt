@@ -1,0 +1,335 @@
+﻿Team 11 console test evidence
+
+PASS: Venue navigation and crowd-aware route
+PASS: Ticket changes and stack undo
+PASS: Attendee registration, sorting, and searching
+PASS: Event sorting and searching
+PASS: VIP and general admission, with attendee activity
+PASS: Incident priority and empty queue
+
+Console transcript
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: [Gate, Lobby, Cafe, Hall, Patio]
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: [Gate, Lobby, Hall, Patio, Cafe]
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: Shortest by walkways: [Gate, Lobby, Hall]
+Crowd-aware route: [Gate, Cafe, Patio, Hall]
+Crowd-aware score: 3
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: 
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: Enter a ticket ID: Added ticket ID 104.
+
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: Enter a ticket ID: Removed ticket ID 102.
+
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: Restored ticket ID 102.
+
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: Undid addition of ticket ID 104.
+
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: [101, 102, 103]
+
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: 
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: Attendee ID (for example A04): Attendee name: Ticket ID (for example T04): 1. General  2. Priority  3. VIP
+Choose a ticket type: Registered Dina Flores (A04).
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: 
+1. Sort attendees by ID
+2. Find an attendee (Sequential Search)
+3. Find an attendee (Iterative Binary Search)
+4. Find an attendee (Recursive Binary Search)
+0. Go back
+Choose an option: Sort the attendees before using binary search.
+
+1. Sort attendees by ID
+2. Find an attendee (Sequential Search)
+3. Find an attendee (Iterative Binary Search)
+4. Find an attendee (Recursive Binary Search)
+0. Go back
+Choose an option: 1. Bubble  2. Selection  3. Insertion  4. Merge  5. Quick
+Choose a sorting algorithm: A01 - Ana Cruz
+A02 - Ben Santos
+A03 - Carla Reyes
+A04 - Dina Flores
+
+1. Sort attendees by ID
+2. Find an attendee (Sequential Search)
+3. Find an attendee (Iterative Binary Search)
+4. Find an attendee (Recursive Binary Search)
+0. Go back
+Choose an option: Enter attendee ID (for example A02): Found: Dina Flores
+
+1. Sort attendees by ID
+2. Find an attendee (Sequential Search)
+3. Find an attendee (Iterative Binary Search)
+4. Find an attendee (Recursive Binary Search)
+0. Go back
+Choose an option: 
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: 
+1. Sort events by ID
+2. Find an event (Sequential Search)
+3. Find an event (Iterative Binary Search)
+4. Find an event (Recursive Binary Search)
+0. Go back
+Choose an option: 1. Bubble  2. Selection  3. Insertion  4. Merge  5. Quick
+Choose a sorting algorithm: E01 - Art Fair
+E02 - Food Fest
+E03 - Music Night
+
+1. Sort events by ID
+2. Find an event (Sequential Search)
+3. Find an event (Iterative Binary Search)
+4. Find an event (Recursive Binary Search)
+0. Go back
+Choose an option: Enter event ID (for example E02): Found: Food Fest
+
+1. Sort events by ID
+2. Find an event (Sequential Search)
+3. Find an event (Iterative Binary Search)
+4. Find an event (Recursive Binary Search)
+0. Go back
+Choose an option: 
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: 
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Enter attendee ID (for example A03): Queued Carla Reyes (GENERAL).
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Enter attendee ID (for example A03): Queued Dina Flores (VIP).
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Admitted Dina Flores (VIP).
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Admitted Carla Reyes (GENERAL).
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Enter attendee ID (for example A03): Activity for Dina Flores:
+- Joined the priority admission line.
+- Admitted to the venue.
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Nobody is waiting for admission.
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: 
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: Zone: Description: Severity (Critical, High, Medium, Low): Report time (for example 2026-12-09T09:30): Logged INC-1.
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: Zone: Description: Severity (Critical, High, Medium, Low): Report time (for example 2026-12-09T09:30): Logged INC-2.
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: Handling INC-2 (High) at Lobby: Blocked walkway
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: Handling INC-1 (Low) at Gate: Spill
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: No incidents are waiting.
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+0. Exit
+Choose an option: 
