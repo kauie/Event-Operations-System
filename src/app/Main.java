@@ -55,7 +55,7 @@ public class Main {
                 showCrowdAwareRoute(venue);
             } else if (choice.equals("4")) {
                 // Use a new ID after each successfully logged report.
-                if (logIncident(input, incidents, "INC-" + nextIncidentNumber)) {
+                if (logIncident(input, incidents, venue, "INC-" + nextIncidentNumber)) {
                     nextIncidentNumber++;
                 }
             } else if (choice.equals("5")) {
@@ -126,8 +126,16 @@ public class Main {
         System.out.println("Crowd-aware score: " + RouteHeuristic.routeCost(quietRoute, crowdLevels));
     }
 
-    private static boolean logIncident(Scanner input, IncidentQueue incidents, String id) {
-        String zone = readLine(input, "Zone: ");
+    private static boolean logIncident(
+            Scanner input, IncidentQueue incidents, VenueGraph venue, String id) {
+        String zone = readLine(input, "Zone name (for example Gate): ");
+
+        // Use the same zone names as navigation so reports refer to the venue map.
+        if (venue.hasZone(zone) == false) {
+            System.out.println("Unknown venue zone. Choose option 1 to see the zone names.");
+            return false;
+        }
+
         String description = readLine(input, "Description: ");
         String severity = readLine(input, "Severity (Critical, High, Medium, Low): ");
         String time = readLine(input, "Report time (for example 2026-12-09T09:30): ");

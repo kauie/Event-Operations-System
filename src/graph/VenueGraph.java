@@ -13,6 +13,10 @@ public class VenueGraph {
         }
     }
 
+    public boolean hasZone(String zoneName) {
+        return neighbors.containsKey(zoneName);
+    }
+
     public boolean connectZones(String firstZone, String secondZone) {
         ArrayList<String> firstNeighbors = neighbors.get(firstZone);
         ArrayList<String> secondNeighbors = neighbors.get(secondZone);
