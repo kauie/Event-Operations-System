@@ -1,5 +1,6 @@
 package app;
 
+import data.SampleData;
 import java.util.Arrays;
 import java.util.Locale;
 import java.util.Scanner;
@@ -8,23 +9,19 @@ import model.AttendeeType;
 
 class AttendeeMenu {
     static Attendee[] createDemoAttendees() {
-        // The order makes it easy to test the difference between the searches.
-        return new Attendee[] {
-            new Attendee("A03", "Carla Reyes", "T03", AttendeeType.GENERAL, "Registered"),
-            new Attendee("A01", "Ana Cruz", "T01", AttendeeType.VIP, "Registered"),
-            new Attendee("A02", "Ben Santos", "T02", AttendeeType.PRIORITY, "Registered")
-        };
+        // Search and admission start with the same shared attendee records.
+        return SampleData.createAttendees().toArray(new Attendee[0]);
     }
 
     static void showMenu(Scanner input, Attendee[] attendees) {
         // Reuse the same algorithms and menus used for event records.
         RecordMenu<Attendee> menu =
-                new RecordMenu<>("attendee", "A02", Attendee::getId, Attendee::getName);
+                new RecordMenu<>("attendee", "2", Attendee::getId, Attendee::getName);
         menu.showMenu(input, attendees);
     }
 
     static Attendee[] registerAttendee(Scanner input, Attendee[] attendees) {
-        String id = readLine(input, "Attendee ID (for example A04): ").toUpperCase(Locale.ROOT);
+        String id = readLine(input, "Attendee ID (for example 4): ").toUpperCase(Locale.ROOT);
         if (id.isEmpty()) {
             System.out.println("Attendee ID is required.");
             return attendees;
@@ -43,7 +40,7 @@ class AttendeeMenu {
             return attendees;
         }
 
-        String ticketId = readLine(input, "Ticket ID (for example T04): ").toUpperCase(Locale.ROOT);
+        String ticketId = readLine(input, "Ticket ID (for example 4): ").toUpperCase(Locale.ROOT);
         if (ticketId.isEmpty()) {
             System.out.println("Ticket ID is required.");
             return attendees;

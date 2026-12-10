@@ -20,7 +20,7 @@ Console transcript
 9. Manage admission
 10. Register an attendee
 0. Exit
-Choose an option: [Gate, Lobby, Cafe, Hall, Patio]
+Choose an option: [Gate, Lobby, Cafe, General Area, Priority Area, Patio, VIP Area]
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -33,7 +33,7 @@ Choose an option: [Gate, Lobby, Cafe, Hall, Patio]
 9. Manage admission
 10. Register an attendee
 0. Exit
-Choose an option: [Gate, Lobby, Hall, Patio, Cafe]
+Choose an option: [Gate, Lobby, General Area, Patio, Cafe, VIP Area, Priority Area]
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -46,8 +46,8 @@ Choose an option: [Gate, Lobby, Hall, Patio, Cafe]
 9. Manage admission
 10. Register an attendee
 0. Exit
-Choose an option: Shortest by walkways: [Gate, Lobby, Hall]
-Crowd-aware route: [Gate, Cafe, Patio, Hall]
+Choose an option: Shortest by walkways: [Gate, Lobby, General Area]
+Crowd-aware route: [Gate, Cafe, Patio, General Area]
 Crowd-aware score: 3
 
 1. Show BFS visit order
@@ -76,7 +76,7 @@ Choose an option: Enter a ticket ID: Added ticket ID 104.
 4. Remove a ticket ID
 5. Undo the last ticket change
 0. Go back
-Choose an option: Enter a ticket ID: Removed ticket ID 102.
+Choose an option: Enter a ticket ID: Removed ticket ID 2.
 
 1. List ticket IDs
 2. Find a ticket ID
@@ -84,7 +84,7 @@ Choose an option: Enter a ticket ID: Removed ticket ID 102.
 4. Remove a ticket ID
 5. Undo the last ticket change
 0. Go back
-Choose an option: Restored ticket ID 102.
+Choose an option: Restored ticket ID 2.
 
 1. List ticket IDs
 2. Find a ticket ID
@@ -100,7 +100,15 @@ Choose an option: Undid addition of ticket ID 104.
 4. Remove a ticket ID
 5. Undo the last ticket change
 0. Go back
-Choose an option: [101, 102, 103]
+Choose an option: [1, 2, 3]
+
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: Enter a ticket ID: Added ticket ID 4.
 
 1. List ticket IDs
 2. Find a ticket ID
@@ -120,8 +128,8 @@ Choose an option:
 9. Manage admission
 10. Register an attendee
 0. Exit
-Choose an option: Attendee ID (for example A04): Attendee name: Ticket ID (for example T04): 1. General  2. Priority  3. VIP
-Choose a ticket type: Registered Dina Flores (A04).
+Choose an option: Attendee ID (for example 4): Attendee name: Ticket ID (for example 4): 1. General  2. Priority  3. VIP
+Choose a ticket type: Registered Dina Flores (4).
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -140,25 +148,18 @@ Choose an option:
 3. Find an attendee (Iterative Binary Search)
 4. Find an attendee (Recursive Binary Search)
 0. Go back
-Choose an option: Sort the attendees before using binary search.
-
-1. Sort attendees by ID
-2. Find an attendee (Sequential Search)
-3. Find an attendee (Iterative Binary Search)
-4. Find an attendee (Recursive Binary Search)
-0. Go back
 Choose an option: 1. Bubble  2. Selection  3. Insertion  4. Merge  5. Quick
-Choose a sorting algorithm: A01 - Ana Cruz
-A02 - Ben Santos
-A03 - Carla Reyes
-A04 - Dina Flores
+Choose a sorting algorithm: 1 - Alex Santos
+2 - Maria Reyes
+3 - John Cruz
+4 - Dina Flores
 
 1. Sort attendees by ID
 2. Find an attendee (Sequential Search)
 3. Find an attendee (Iterative Binary Search)
 4. Find an attendee (Recursive Binary Search)
 0. Go back
-Choose an option: Enter attendee ID (for example A02): Found: Dina Flores
+Choose an option: Enter attendee ID (for example 2): Found: Dina Flores
 
 1. Sort attendees by ID
 2. Find an attendee (Sequential Search)
@@ -184,16 +185,16 @@ Choose an option:
 4. Find an event (Recursive Binary Search)
 0. Go back
 Choose an option: 1. Bubble  2. Selection  3. Insertion  4. Merge  5. Quick
-Choose a sorting algorithm: E01 - Art Fair
-E02 - Food Fest
-E03 - Music Night
+Choose a sorting algorithm: 1 - Technology Expo
+2 - Science Convention
+3 - Programming Workshop
 
 1. Sort events by ID
 2. Find an event (Sequential Search)
 3. Find an event (Iterative Binary Search)
 4. Find an event (Recursive Binary Search)
 0. Go back
-Choose an option: Enter event ID (for example E02): Found: Food Fest
+Choose an option: Enter event ID (for example 2): Found: Science Convention
 
 1. Sort events by ID
 2. Find an event (Sequential Search)
@@ -217,13 +218,13 @@ Choose an option:
 2. Admit the next attendee
 3. View attendee activity
 0. Go back
-Choose an option: Enter attendee ID (for example A03): Queued Carla Reyes (GENERAL).
+Choose an option: Enter attendee ID (for example 3): Queued John Cruz (GENERAL).
 
 1. Queue an attendee by ID
 2. Admit the next attendee
 3. View attendee activity
 0. Go back
-Choose an option: Enter attendee ID (for example A03): Queued Dina Flores (VIP).
+Choose an option: Enter attendee ID (for example 3): Queued Dina Flores (VIP).
 
 1. Queue an attendee by ID
 2. Admit the next attendee
@@ -235,13 +236,13 @@ Choose an option: Admitted Dina Flores (VIP).
 2. Admit the next attendee
 3. View attendee activity
 0. Go back
-Choose an option: Admitted Carla Reyes (GENERAL).
+Choose an option: Admitted John Cruz (GENERAL).
 
 1. Queue an attendee by ID
 2. Admit the next attendee
 3. View attendee activity
 0. Go back
-Choose an option: Enter attendee ID (for example A03): Activity for Dina Flores:
+Choose an option: Enter attendee ID (for example 3): Activity for Dina Flores:
 - Joined the priority admission line.
 - Admitted to the venue.
 

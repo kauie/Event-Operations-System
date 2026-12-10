@@ -75,7 +75,7 @@ class AdmissionMenu {
     }
 
     private Attendee readAttendee(Scanner input, Attendee[] attendees) {
-        System.out.print("Enter attendee ID (for example A03): ");
+        System.out.print("Enter attendee ID (for example 3): ");
         if (input.hasNextLine() == false) {
             return null;
         }

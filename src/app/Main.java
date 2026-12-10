@@ -1,5 +1,7 @@
 package app;
 
+import bench.BenchmarkRunner;
+import data.SampleData;
 import graph.RouteHeuristic;
 import graph.VenueGraph;
 import java.util.ArrayList;
@@ -8,8 +10,11 @@ import java.util.Scanner;
 import model.Attendee;
 import model.Event;
 import model.Incident;
+import model.Zone;
 
 public class Main {
+    private static final String ROUTE_DESTINATION = "General Area";
+
     public static void main(String[] args) {
         VenueGraph venue = createDemoVenue();
         IncidentQueue incidents = new IncidentQueue();
@@ -32,6 +37,7 @@ public class Main {
             System.out.println("8. Manage tickets");
             System.out.println("9. Manage admission");
             System.out.println("10. Register an attendee");
+            System.out.println("11. Run sorting benchmark");
             System.out.println("0. Exit");
             System.out.print("Choose an option: ");
 
@@ -69,10 +75,14 @@ public class Main {
             } else if (choice.equals("10")) {
                 // Keep the updated records for both search and admission.
                 attendees = AttendeeMenu.registerAttendee(input, attendees);
+            } else if (choice.equals("11")) {
+                // Run the same benchmark that can be launched from PowerShell.
+                System.out.println("Running the sorting benchmark. This may take a moment.");
+                BenchmarkRunner.main(new String[0]);
             } else if (choice.equals("0")) {
                 break;
             } else {
-                System.out.println("Please enter a number from 0 to 10.");
+                System.out.println("Please enter a number from 0 to 11.");
             }
         }
 
@@ -80,19 +90,27 @@ public class Main {
     }
 
     private static VenueGraph createDemoVenue() {
-        // Build two routes from Gate to Hall.
         VenueGraph venue = new VenueGraph();
+
+        // Load the shared admission zones. Add public spaces for the venue map.
+        for (Zone zone : SampleData.createZones()) {
+            venue.addZone(zone.getName());
+        }
         venue.addZone("Gate");
         venue.addZone("Lobby");
         venue.addZone("Cafe");
         venue.addZone("Patio");
-        venue.addZone("Hall");
 
+        // Two public routes lead from Gate to the General Area.
         venue.connectZones("Gate", "Lobby");
-        venue.connectZones("Lobby", "Hall");
+        venue.connectZones("Lobby", ROUTE_DESTINATION);
         venue.connectZones("Gate", "Cafe");
         venue.connectZones("Cafe", "Patio");
-        venue.connectZones("Patio", "Hall");
+        venue.connectZones("Patio", ROUTE_DESTINATION);
+
+        // The restricted areas branch off the public routes.
+        venue.connectZones("Lobby", "Priority Area");
+        venue.connectZones(ROUTE_DESTINATION, "VIP Area");
         return venue;
     }
 
@@ -100,8 +118,8 @@ public class Main {
         HashMap<String, Integer> crowdLevels = new HashMap<>();
         crowdLevels.put("Lobby", 3);
 
-        ArrayList<String> shortestRoute = venue.breadthFirstRoute("Gate", "Hall");
-        ArrayList<String> quietRoute = venue.crowdAwareRoute("Gate", "Hall", crowdLevels);
+        ArrayList<String> shortestRoute = venue.breadthFirstRoute("Gate", ROUTE_DESTINATION);
+        ArrayList<String> quietRoute = venue.crowdAwareRoute("Gate", ROUTE_DESTINATION, crowdLevels);
 
         System.out.println("Shortest by walkways: " + shortestRoute);
         System.out.println("Crowd-aware route: " + quietRoute);

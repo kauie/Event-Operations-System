@@ -7,11 +7,11 @@ $evidencePath = Join-Path $docsFolder 'blancia-console-test-results.txt'
 # Each line is one menu choice or answer, as if typed into the console.
 $answers = @(
     '1', '2', '3',
-    '8', '3', '104', '4', '102', '5', '5', '1', '0',
-    '10', 'A04', 'Dina Flores', 'T04', '3',
-    '7', '4', '1', '5', '4', 'A04', '0',
-    '6', '1', '5', '4', 'E02', '0',
-    '9', '1', 'A03', '1', 'A04', '2', '2', '3', 'A04', '2', '0',
+    '8', '3', '104', '4', '2', '5', '5', '1', '3', '4', '0',
+    '10', '4', 'Dina Flores', '4', '3',
+    '7', '1', '5', '4', '4', '0',
+    '6', '1', '5', '4', '2', '0',
+    '9', '1', '3', '1', '4', '2', '2', '3', '4', '2', '0',
     '4', 'Gate', 'Spill', 'Low', '2026-12-10T09:00',
     '4', 'Lobby', 'Blocked walkway', 'High', '2026-12-10T09:30',
     '5', '5', '5', '0'
@@ -26,27 +26,29 @@ $transcript = $output -join "`n"
 $checks = @(
     @{
         Name = 'Venue navigation and crowd-aware route'
-        Messages = @('[Gate, Lobby, Cafe, Hall, Patio]', '[Gate, Lobby, Hall, Patio, Cafe]',
-            'Crowd-aware route: [Gate, Cafe, Patio, Hall]', 'Crowd-aware score: 3')
+        Messages = @('[Gate, Lobby, Cafe, General Area, Priority Area, Patio, VIP Area]',
+            '[Gate, Lobby, General Area, Patio, Cafe, VIP Area, Priority Area]',
+            'Shortest by walkways: [Gate, Lobby, General Area]',
+            'Crowd-aware route: [Gate, Cafe, Patio, General Area]', 'Crowd-aware score: 3')
     }
     @{
         Name = 'Ticket changes and stack undo'
-        Messages = @('Added ticket ID 104.', 'Removed ticket ID 102.',
-            'Restored ticket ID 102.', 'Undid addition of ticket ID 104.', '[101, 102, 103]')
+        Messages = @('Added ticket ID 104.', 'Removed ticket ID 2.',
+            'Restored ticket ID 2.', 'Undid addition of ticket ID 104.', '[1, 2, 3]', 'Added ticket ID 4.')
     }
     @{
         Name = 'Attendee registration, sorting, and searching'
-        Messages = @('Registered Dina Flores (A04).', 'Sort the attendees before using binary search.',
-            'A01 - Ana Cruz', 'A04 - Dina Flores', 'Found: Dina Flores')
+        Messages = @('Registered Dina Flores (4).',
+            '1 - Alex Santos', '4 - Dina Flores', 'Found: Dina Flores')
     }
     @{
         Name = 'Event sorting and searching'
-        Messages = @('E01 - Art Fair', 'E02 - Food Fest', 'E03 - Music Night', 'Found: Food Fest')
+        Messages = @('1 - Technology Expo', '2 - Science Convention', '3 - Programming Workshop', 'Found: Science Convention')
     }
     @{
         Name = 'VIP and general admission, with attendee activity'
-        Messages = @('Queued Carla Reyes (GENERAL).', 'Queued Dina Flores (VIP).',
-            'Admitted Dina Flores (VIP).', 'Admitted Carla Reyes (GENERAL).',
+        Messages = @('Queued John Cruz (GENERAL).', 'Queued Dina Flores (VIP).',
+            'Admitted Dina Flores (VIP).', 'Admitted John Cruz (GENERAL).',
             'Activity for Dina Flores:', 'Joined the priority admission line.',
             'Admitted to the venue.', 'Nobody is waiting for admission.')
     }

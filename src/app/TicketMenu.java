@@ -1,10 +1,12 @@
 package app;
 
+import data.SampleData;
 import ds.MyBST;
 import ds.MyStack;
 import java.util.Comparator;
 import java.util.Scanner;
 import model.AdminAction;
+import model.Ticket;
 
 public class TicketMenu {
     private static final String ADD_TICKET_ID = "Add ticket ID";
@@ -14,10 +16,10 @@ public class TicketMenu {
     private final MyStack<AdminAction> undoHistory = new MyStack<>();
 
     public TicketMenu() {
-        // Insert these out of order to demonstrate in-order traversal.
-        ticketIds.insert(103);
-        ticketIds.insert(101);
-        ticketIds.insert(102);
+        // Index the shared sample tickets by ID in the BST.
+        for (Ticket ticket : SampleData.createTickets()) {
+            ticketIds.insert(ticket.getId());
+        }
     }
 
     public static void main(String[] args) {
