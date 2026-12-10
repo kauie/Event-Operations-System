@@ -22,7 +22,7 @@ class AttendeeMenu {
 
     static Attendee[] registerAttendee(
             Scanner input, Attendee[] attendees, TicketMenu tickets) {
-        String id = readLine(input, "Attendee ID (for example 4): ").toUpperCase(Locale.ROOT);
+        String id = readLine(input, "Attendee ID (for example 21): ").toUpperCase(Locale.ROOT);
         if (id.isEmpty()) {
             System.out.println("Attendee ID is required.");
             return attendees;
@@ -41,7 +41,7 @@ class AttendeeMenu {
             return attendees;
         }
 
-        String ticketInput = readLine(input, "Ticket ID (for example 4): ");
+        String ticketInput = readLine(input, "Ticket ID (for example 21): ");
         if (ticketInput.isEmpty()) {
             System.out.println("Ticket ID is required.");
             return attendees;

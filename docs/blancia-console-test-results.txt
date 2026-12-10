@@ -24,7 +24,7 @@ Console transcript
 10. Register an attendee
 11. Run sorting benchmark
 0. Exit
-Choose an option: [Gate, Lobby, Cafe, General Area, Priority Area, Patio, VIP Area]
+Choose an option: [Gate, Lobby, Cafe, General Area A, Priority Area A, Patio, VIP Area A, General Area B, Priority Area B, VIP Area B]
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -38,7 +38,7 @@ Choose an option: [Gate, Lobby, Cafe, General Area, Priority Area, Patio, VIP Ar
 10. Register an attendee
 11. Run sorting benchmark
 0. Exit
-Choose an option: [Gate, Lobby, General Area, Patio, Cafe, VIP Area, Priority Area]
+Choose an option: [Gate, Lobby, General Area A, Patio, Cafe, General Area B, Priority Area B, VIP Area B, VIP Area A, Priority Area A]
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -52,8 +52,8 @@ Choose an option: [Gate, Lobby, General Area, Patio, Cafe, VIP Area, Priority Ar
 10. Register an attendee
 11. Run sorting benchmark
 0. Exit
-Choose an option: Shortest by walkways: [Gate, Lobby, General Area]
-Crowd-aware route: [Gate, Cafe, Patio, General Area]
+Choose an option: Shortest by walkways: [Gate, Lobby, General Area A]
+Crowd-aware route: [Gate, Cafe, Patio, General Area A]
 Crowd-aware score: 3
 
 1. Show BFS visit order
@@ -107,7 +107,7 @@ Choose an option: Undid addition of ticket ID 104.
 4. Remove a ticket ID
 5. Undo the last ticket change
 0. Go back
-Choose an option: [1, 2, 3]
+Choose an option: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
 
 1. List ticket IDs
 2. Find a ticket ID
@@ -115,7 +115,7 @@ Choose an option: [1, 2, 3]
 4. Remove a ticket ID
 5. Undo the last ticket change
 0. Go back
-Choose an option: Enter a ticket ID: Added ticket ID 4.
+Choose an option: Enter a ticket ID: Added ticket ID 21.
 
 1. List ticket IDs
 2. Find a ticket ID
@@ -136,8 +136,8 @@ Choose an option:
 10. Register an attendee
 11. Run sorting benchmark
 0. Exit
-Choose an option: Attendee ID (for example 4): Attendee name: Ticket ID (for example 4): 1. General  2. Priority  3. VIP
-Choose a ticket type: Registered Dina Flores (4).
+Choose an option: Attendee ID (for example 21): Attendee name: Ticket ID (for example 21): 1. General  2. Priority  3. VIP
+Choose a ticket type: Registered Dina Flores (21).
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -159,9 +159,26 @@ Choose an option:
 0. Go back
 Choose an option: 1. Bubble  2. Selection  3. Insertion  4. Merge  5. Quick
 Choose a sorting algorithm: 1 - Alex Santos
+10 - Amelia Rivera
+11 - Lucas Fernandez
+12 - Mia Villanueva
+13 - Gabriel Bautista
+14 - Ella Navarro
+15 - Caleb Morales
+16 - Grace Aguilar
+17 - Oliver Perez
+18 - Lily Gonzales
+19 - Henry Diaz
 2 - Maria Reyes
+20 - Zoe Ramirez
+21 - Dina Flores
 3 - John Cruz
-4 - Dina Flores
+4 - Sofia Garcia
+5 - Daniel Flores
+6 - Isabella Ramos
+7 - Nathan Torres
+8 - Chloe Mendoza
+9 - Ethan Castillo
 
 1. Sort attendees by ID
 2. Find an attendee (Sequential Search)
@@ -198,6 +215,7 @@ Choose an option: 1. Bubble  2. Selection  3. Insertion  4. Merge  5. Quick
 Choose a sorting algorithm: 1 - Technology Expo
 2 - Science Convention
 3 - Programming Workshop
+4 - Innovation Summit
 
 1. Sort events by ID
 2. Find an event (Sequential Search)
@@ -280,7 +298,7 @@ Choose an option:
 10. Register an attendee
 11. Run sorting benchmark
 0. Exit
-Choose an option: Attendee ID (for example 4): Attendee name: Ticket ID (for example 4): Ticket ID 999 was not found in inventory.
+Choose an option: Attendee ID (for example 21): Attendee name: Ticket ID (for example 21): Ticket ID 999 was not found in inventory.
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -294,7 +312,7 @@ Choose an option: Attendee ID (for example 4): Attendee name: Ticket ID (for exa
 10. Register an attendee
 11. Run sorting benchmark
 0. Exit
-Choose an option: Attendee ID (for example 4): Attendee name: Ticket ID (for example 4): That ticket ID is already assigned to an attendee.
+Choose an option: Attendee ID (for example 21): Attendee name: Ticket ID (for example 21): That ticket ID is already assigned to an attendee.
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -544,7 +562,7 @@ Choose an option: Zone name (for example Gate): Description: Severity (Critical,
 10. Register an attendee
 11. Run sorting benchmark
 0. Exit
-Choose an option: Handling INC-2 (High) at General Area: Blocked walkway
+Choose an option: Handling INC-2 (High) at General Area A: Blocked walkway
 
 1. Show BFS visit order
 2. Show DFS visit order

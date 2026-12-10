@@ -13,7 +13,7 @@ import model.Incident;
 import model.Zone;
 
 public class Main {
-    private static final String ROUTE_DESTINATION = "General Area";
+    private static final String ROUTE_DESTINATION = "General Area A";
 
     public static void main(String[] args) {
         VenueGraph venue = createDemoVenue();
@@ -101,16 +101,21 @@ public class Main {
         venue.addZone("Cafe");
         venue.addZone("Patio");
 
-        // Two public routes lead from Gate to the General Area.
+        // Two public routes lead from Gate to General Area A.
         venue.connectZones("Gate", "Lobby");
         venue.connectZones("Lobby", ROUTE_DESTINATION);
         venue.connectZones("Gate", "Cafe");
         venue.connectZones("Cafe", "Patio");
         venue.connectZones("Patio", ROUTE_DESTINATION);
 
-        // The restricted areas branch off the public routes.
-        venue.connectZones("Lobby", "Priority Area");
-        venue.connectZones(ROUTE_DESTINATION, "VIP Area");
+        // The A and B priority areas branch off public spaces.
+        venue.connectZones("Lobby", "Priority Area A");
+        venue.connectZones(ROUTE_DESTINATION, "VIP Area A");
+
+        String generalAreaB = "General Area B";
+        venue.connectZones("Patio", generalAreaB);
+        venue.connectZones(generalAreaB, "Priority Area B");
+        venue.connectZones(generalAreaB, "VIP Area B");
         return venue;
     }
 
