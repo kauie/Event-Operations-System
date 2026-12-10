@@ -1,8 +1,10 @@
 package app;
 
+import ds.MyLinkedList;
 import ds.MyMinHeap;
 import ds.MyQueue;
 import java.util.Comparator;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Scanner;
 import model.Attendee;
@@ -13,6 +15,7 @@ class AdmissionMenu {
     private final MyMinHeap<PriorityEntry> priorityLine =
             new MyMinHeap<>(new AdmissionPriorityComparator());
     private final HashSet<String> queuedOrAdmitted = new HashSet<>();
+    private final HashMap<String, MyLinkedList<String>> histories = new HashMap<>();
     private long nextArrivalOrder = 1;
 
     void showMenu(Scanner input, Attendee[] attendees) {
@@ -20,6 +23,7 @@ class AdmissionMenu {
             System.out.println();
             System.out.println("1. Queue an attendee by ID");
             System.out.println("2. Admit the next attendee");
+            System.out.println("3. View attendee activity");
             System.out.println("0. Go back");
             System.out.print("Choose an option: ");
 
@@ -33,25 +37,19 @@ class AdmissionMenu {
                 queueAttendee(input, attendees);
             } else if (choice.equals("2")) {
                 admitNext();
+            } else if (choice.equals("3")) {
+                showHistory(input, attendees);
             } else if (choice.equals("0")) {
                 return;
             } else {
-                System.out.println("Please enter a number from 0 to 2.");
+                System.out.println("Please enter a number from 0 to 3.");
             }
         }
     }
 
     private void queueAttendee(Scanner input, Attendee[] attendees) {
-        System.out.print("Enter attendee ID (for example A03): ");
-        if (input.hasNextLine() == false) {
-            return;
-        }
-
-        String attendeeId = input.nextLine().trim();
-        Attendee attendee = findAttendee(attendeeId, attendees);
-
+        Attendee attendee = readAttendee(input, attendees);
         if (attendee == null) {
-            System.out.println("Attendee not found.");
             return;
         }
 
@@ -61,15 +59,63 @@ class AdmissionMenu {
         }
 
         // General admission is first in, first out. Other types use the heap.
+        String lineName;
         if (attendee.getTicketType() == AttendeeType.GENERAL) {
             generalLine.enqueue(attendee);
+            lineName = "general";
         } else {
             priorityLine.insert(new PriorityEntry(attendee, nextArrivalOrder));
             nextArrivalOrder++;
+            lineName = "priority";
         }
 
         queuedOrAdmitted.add(attendee.getId());
+        recordActivity(attendee.getId(), "Joined the " + lineName + " admission line.");
         System.out.println("Queued " + attendee.getName() + " (" + attendee.getTicketType() + ").");
+    }
+
+    private Attendee readAttendee(Scanner input, Attendee[] attendees) {
+        System.out.print("Enter attendee ID (for example A03): ");
+        if (input.hasNextLine() == false) {
+            return null;
+        }
+
+        String attendeeId = input.nextLine().trim();
+        Attendee attendee = findAttendee(attendeeId, attendees);
+        if (attendee == null) {
+            System.out.println("Attendee not found.");
+        }
+        return attendee;
+    }
+
+    private void recordActivity(String attendeeId, String activity) {
+        MyLinkedList<String> history = histories.get(attendeeId);
+
+        if (history == null) {
+            history = new MyLinkedList<>();
+            histories.put(attendeeId, history);
+        }
+
+        // The linked list appends each activity in the order it happened.
+        history.add(activity);
+    }
+
+    private void showHistory(Scanner input, Attendee[] attendees) {
+        Attendee attendee = readAttendee(input, attendees);
+        if (attendee == null) {
+            return;
+        }
+
+        MyLinkedList<String> history = histories.get(attendee.getId());
+        if (history == null) {
+            System.out.println("No activity for " + attendee.getName() + ".");
+            return;
+        }
+
+        System.out.println("Activity for " + attendee.getName() + ":");
+        for (String activity : history) {
+            System.out.println("- " + activity);
+        }
     }
 
     private Attendee findAttendee(String attendeeId, Attendee[] attendees) {
@@ -94,6 +140,7 @@ class AdmissionMenu {
             return;
         }
 
+        recordActivity(attendee.getId(), "Admitted to the venue.");
         System.out.println("Admitted " + attendee.getName() + " (" + attendee.getTicketType() + ").");
     }
 
