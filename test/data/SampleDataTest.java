@@ -9,6 +9,7 @@ import model.Attendee;
 import model.AttendeeType;
 import model.Ticket;
 import model.Zone;
+import model.Incident;
 import model.AdminAction;
 
 import ds.MyBST;
@@ -27,19 +28,23 @@ public class SampleDataTest {
         ArrayList<Attendee> attendees = SampleData.createAttendees();
         ArrayList<Zone> zones = SampleData.createZones();
         ArrayList<Ticket> tickets = SampleData.createTickets();
+        ArrayList<Incident> incidents = SampleData.createIncidents();
 
         // Basic creation tests
         check("Create events", events != null);
-        check("Three events created", events.size() == 3);
+        check("Four events created", events.size() == 4);
 
         check("Create attendees", attendees != null);
-        check("Three attendees created", attendees.size() == 3);
+        check("Twenty attendees created", attendees.size() == 20);
 
         check("Create zones", zones != null);
-        check("Three zones created", zones.size() == 3);
+        check("Six zones created", zones.size() == 6);
 
         check("Create tickets", tickets != null);
-        check("Three tickets created", tickets.size() == 3);
+        check("Twenty tickets created", tickets.size() == 20);
+
+        check("Create incidents", incidents != null);
+        check("Six incidents created", incidents.size() == 6);
 
         // Event detail tests
         check("First event ID",
@@ -60,7 +65,7 @@ public class SampleDataTest {
                 zones.get(0).getId() == 1);
 
         check("First zone name",
-                zones.get(0).getName().equals("VIP Area"));
+                zones.get(0).getName().equals("VIP Area A"));
 
         // Ticket detail tests
         check("First ticket ID",
@@ -69,7 +74,7 @@ public class SampleDataTest {
         check("First ticket attendee ID",
                 tickets.get(0).getAttendeeId() == 1);
 
-        // Relationship tests
+        // Ticket relationship tests
         for (Ticket ticket : tickets) {
 
             String eventId = String.valueOf(ticket.getEventId());
@@ -96,13 +101,25 @@ public class SampleDataTest {
                     ));
         }
 
+        // Incident relationship tests
+        for (Incident incident : incidents) {
+
+            Zone zone = findZone(
+                    zones,
+                    Integer.parseInt(incident.getZoneId())
+            );
+
+            check("Incident " + incident.getId()
+                    + " references an existing zone", zone != null);
+        }
+
         // BST tests
         MyBST<Event> eventBST = SampleData.createEventBST();
 
         check("Create event BST", eventBST != null);
 
-        check("Three events inserted into BST",
-                eventBST.size() == 3);
+        check("Four events inserted into BST",
+                eventBST.size() == 4);
 
         check("Search existing event",
                 eventBST.search(
@@ -120,10 +137,20 @@ public class SampleDataTest {
                     )
                 ));
 
-        check("BST events are sorted",
-                eventBST.inOrderTraversal().get(0).getId().equals("1")
-                && eventBST.inOrderTraversal().get(1).getId().equals("2")
-                && eventBST.inOrderTraversal().get(2).getId().equals("3"));
+        ArrayList<Event> sortedEvents =
+                eventBST.inOrderTraversal();
+
+        boolean sorted = sortedEvents.size() == 4;
+
+        for (int i = 0; i < sortedEvents.size() - 1; i++) {
+            if (sortedEvents.get(i).getId().compareTo(
+                    sortedEvents.get(i + 1).getId()) >= 0) {
+                sorted = false;
+                break;
+            }
+        }
+
+        check("BST events are sorted", sorted);
 
         // Min-Heap tests
         MyMinHeap<Attendee> attendeeHeap =
@@ -132,24 +159,36 @@ public class SampleDataTest {
         check("Create attendee heap",
                 attendeeHeap != null);
 
-        check("Three attendees inserted into heap",
-                attendeeHeap.size() == 3);
+        check("Twenty attendees inserted into heap",
+                attendeeHeap.size() == 20);
 
         check("VIP attendee has highest priority",
                 attendeeHeap.peek().getTicketType()
                 == AttendeeType.VIP);
 
-        check("VIP attendee extracted first",
-                attendeeHeap.extractMin().getTicketType()
-                == AttendeeType.VIP);
+        int previousPriority = Integer.MIN_VALUE;
+        int extractedCount = 0;
+        boolean correctPriorityOrder = true;
 
-        check("PRIORITY attendee extracted second",
-                attendeeHeap.extractMin().getTicketType()
-                == AttendeeType.PRIORITY);
+        while (!attendeeHeap.isEmpty()) {
 
-        check("GENERAL attendee extracted last",
-                attendeeHeap.extractMin().getTicketType()
-                == AttendeeType.GENERAL);
+            Attendee attendee = attendeeHeap.extractMin();
+            int currentPriority =
+                    attendee.getTicketType().getPriority();
+
+            if (currentPriority < previousPriority) {
+                correctPriorityOrder = false;
+            }
+
+            previousPriority = currentPriority;
+            extractedCount++;
+        }
+
+        check("Heap extracts attendees by priority",
+                correctPriorityOrder);
+
+        check("All twenty attendees extracted",
+                extractedCount == 20);
 
         check("Heap is empty after extraction",
                 attendeeHeap.isEmpty());
@@ -161,8 +200,8 @@ public class SampleDataTest {
         check("Create attendee queue",
                 attendeeQueue != null);
 
-        check("Three attendees inserted into queue",
-                attendeeQueue.size() == 3);
+        check("Twenty attendees inserted into queue",
+                attendeeQueue.size() == 20);
 
         check("Alex Santos is first in queue",
                 attendeeQueue.peek().getName().equals("Alex Santos"));
@@ -171,22 +210,26 @@ public class SampleDataTest {
                 getSecondAttendee(attendeeQueue).getName()
                 .equals("Maria Reyes"));
 
-        check("John Cruz is last in queue",
+        check("Last attendee matches sample data",
                 getLastAttendee(attendeeQueue).getName()
-                .equals("John Cruz"));
+                .equals(attendees.get(19).getName()));
 
         check("Alex Santos dequeued first",
                 attendeeQueue.dequeue().getName()
                 .equals("Alex Santos"));
 
-        check("Two attendees remain",
-                attendeeQueue.size() == 2);
+        check("Nineteen attendees remain",
+                attendeeQueue.size() == 19);
 
         check("Queue is not empty",
                 !attendeeQueue.isEmpty());
 
+        while (!attendeeQueue.isEmpty()) {
+            attendeeQueue.dequeue();
+        }
+
         check("Queue is empty after remaining dequeues",
-                dequeueAll(attendeeQueue) && attendeeQueue.isEmpty());
+                attendeeQueue.isEmpty());
 
         // Stack tests
         MyStack<AdminAction> actionStack =
@@ -220,8 +263,8 @@ public class SampleDataTest {
         check("Create event linked list",
                 eventList != null);
 
-        check("Three events inserted into linked list",
-                eventList.size() == 3);
+        check("Four events inserted into linked list",
+                eventList.size() == 4);
 
         check("Linked list is not empty",
                 !eventList.isEmpty());
@@ -235,13 +278,15 @@ public class SampleDataTest {
         check("Third event is Programming Workshop",
                 eventList.get(2).getName().equals("Programming Workshop"));
 
-        check("Linked list traversal contains three events",
-                eventList.traverse().size() == 3);
+        check("Fourth event is Innovation Summit",
+                eventList.get(3).getName().equals("Innovation Summit"));
+
+        check("Linked list traversal contains four events",
+                eventList.traverse().size() == 4);
 
         System.out.println("============================");
     }
 
-    // Finds an event by ID
     private static Event findEvent(
             ArrayList<Event> events, String id) {
 
@@ -254,7 +299,6 @@ public class SampleDataTest {
         return null;
     }
 
-    // Finds an attendee by ID
     private static Attendee findAttendee(
             ArrayList<Attendee> attendees, String id) {
 
@@ -267,7 +311,6 @@ public class SampleDataTest {
         return null;
     }
 
-    // Finds a zone by ID
     private static Zone findZone(
             ArrayList<Zone> zones, int id) {
 
@@ -280,7 +323,6 @@ public class SampleDataTest {
         return null;
     }
 
-    // Gets the second attendee without removing items
     private static Attendee getSecondAttendee(
             MyQueue<Attendee> queue) {
 
@@ -290,7 +332,6 @@ public class SampleDataTest {
         return iterator.next();
     }
 
-    // Gets the last attendee without removing items
     private static Attendee getLastAttendee(
             MyQueue<Attendee> queue) {
 
@@ -303,18 +344,6 @@ public class SampleDataTest {
         return last;
     }
 
-    // Removes all remaining attendees
-    private static boolean dequeueAll(
-            MyQueue<Attendee> queue) {
-
-        while (!queue.isEmpty()) {
-            queue.dequeue();
-        }
-
-        return true;
-    }
-
-    // Displays test results
     private static void check(
             String description, boolean passed) {
 
