@@ -7,6 +7,7 @@ PASS: Event sorting and searching
 PASS: VIP and general admission, with attendee activity
 PASS: Registration checks missing and duplicate ticket IDs
 PASS: Admission rechecks removed and restored tickets
+PASS: Incident form rejects unknown and blank zones
 PASS: Incident priority and empty queue
 
 Console transcript
@@ -473,7 +474,7 @@ Choose an option:
 10. Register an attendee
 11. Run sorting benchmark
 0. Exit
-Choose an option: Zone: Description: Severity (Critical, High, Medium, Low): Report time (for example 2026-12-09T09:30): Logged INC-1.
+Choose an option: Zone name (for example Gate): Unknown venue zone. Choose option 1 to see the zone names.
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -487,7 +488,7 @@ Choose an option: Zone: Description: Severity (Critical, High, Medium, Low): Rep
 10. Register an attendee
 11. Run sorting benchmark
 0. Exit
-Choose an option: Zone: Description: Severity (Critical, High, Medium, Low): Report time (for example 2026-12-09T09:30): Logged INC-2.
+Choose an option: Zone name (for example Gate): Unknown venue zone. Choose option 1 to see the zone names.
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -501,7 +502,49 @@ Choose an option: Zone: Description: Severity (Critical, High, Medium, Low): Rep
 10. Register an attendee
 11. Run sorting benchmark
 0. Exit
-Choose an option: Handling INC-2 (High) at Lobby: Blocked walkway
+Choose an option: No incidents are waiting.
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: Zone name (for example Gate): Description: Severity (Critical, High, Medium, Low): Report time (for example 2026-12-09T09:30): Logged INC-1.
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: Zone name (for example Gate): Description: Severity (Critical, High, Medium, Low): Report time (for example 2026-12-09T09:30): Logged INC-2.
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: Handling INC-2 (High) at General Area: Blocked walkway
 
 1. Show BFS visit order
 2. Show DFS visit order

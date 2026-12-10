@@ -20,8 +20,11 @@ $answers = @(
     '9', '2', '1', '2', '0',
     '8', '5', '0',
     '9', '1', '2', '2', '0',
+    '4', 'No Such Zone',
+    '4', '',
+    '5',
     '4', 'Gate', 'Spill', 'Low', '2026-12-10T09:00',
-    '4', 'Lobby', 'Blocked walkway', 'High', '2026-12-10T09:30',
+    '4', 'General Area', 'Blocked walkway', 'High', '2026-12-10T09:30',
     '5', '5', '5', '0'
 )
 
@@ -72,8 +75,12 @@ $checks = @(
             'Restored ticket ID 2.', 'Queued Maria Reyes (PRIORITY).', 'Admitted Maria Reyes (PRIORITY).')
     }
     @{
+        Name = 'Incident form rejects unknown and blank zones'
+        Messages = @('Unknown venue zone.', 'Unknown venue zone.', 'No incidents are waiting.')
+    }
+    @{
         Name = 'Incident priority and empty queue'
-        Messages = @('Handling INC-2 (High)', 'Handling INC-1 (Low)', 'No incidents are waiting.')
+        Messages = @('Handling INC-2 (High) at General Area', 'Handling INC-1 (Low) at Gate', 'No incidents are waiting.')
     }
 )
 
