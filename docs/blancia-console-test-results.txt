@@ -5,6 +5,8 @@ PASS: Ticket changes and stack undo
 PASS: Attendee registration, sorting, and searching
 PASS: Event sorting and searching
 PASS: VIP and general admission, with attendee activity
+PASS: Registration checks missing and duplicate ticket IDs
+PASS: Admission rechecks removed and restored tickets
 PASS: Incident priority and empty queue
 
 Console transcript
@@ -19,6 +21,7 @@ Console transcript
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: [Gate, Lobby, Cafe, General Area, Priority Area, Patio, VIP Area]
 
@@ -32,6 +35,7 @@ Choose an option: [Gate, Lobby, Cafe, General Area, Priority Area, Patio, VIP Ar
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: [Gate, Lobby, General Area, Patio, Cafe, VIP Area, Priority Area]
 
@@ -45,6 +49,7 @@ Choose an option: [Gate, Lobby, General Area, Patio, Cafe, VIP Area, Priority Ar
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: Shortest by walkways: [Gate, Lobby, General Area]
 Crowd-aware route: [Gate, Cafe, Patio, General Area]
@@ -60,6 +65,7 @@ Crowd-aware score: 3
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: 
 1. List ticket IDs
@@ -127,6 +133,7 @@ Choose an option:
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: Attendee ID (for example 4): Attendee name: Ticket ID (for example 4): 1. General  2. Priority  3. VIP
 Choose a ticket type: Registered Dina Flores (4).
@@ -141,6 +148,7 @@ Choose a ticket type: Registered Dina Flores (4).
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: 
 1. Sort attendees by ID
@@ -177,6 +185,7 @@ Choose an option:
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: 
 1. Sort events by ID
@@ -212,6 +221,7 @@ Choose an option:
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: 
 1. Queue an attendee by ID
@@ -267,6 +277,201 @@ Choose an option:
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: Attendee ID (for example 4): Attendee name: Ticket ID (for example 4): Ticket ID 999 was not found in inventory.
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: Attendee ID (for example 4): Attendee name: Ticket ID (for example 4): That ticket ID is already assigned to an attendee.
+
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: 
+1. Sort attendees by ID
+2. Find an attendee (Sequential Search)
+3. Find an attendee (Iterative Binary Search)
+4. Find an attendee (Recursive Binary Search)
+0. Go back
+Choose an option: Enter attendee ID (for example 2): No matching attendee found.
+
+1. Sort attendees by ID
+2. Find an attendee (Sequential Search)
+3. Find an attendee (Iterative Binary Search)
+4. Find an attendee (Recursive Binary Search)
+0. Go back
+Choose an option: 
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: 
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Enter attendee ID (for example 3): Queued Maria Reyes (PRIORITY).
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: 
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: 
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: Enter a ticket ID: Removed ticket ID 2.
+
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: 
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: 
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Cannot admit Maria Reyes. Ticket 2 was removed. Queue again after it is restored.
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Enter attendee ID (for example 3): Cannot queue Maria Reyes. Ticket 2 was not found.
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: 
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: 
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: Restored ticket ID 2.
+
+1. List ticket IDs
+2. Find a ticket ID
+3. Add a ticket ID
+4. Remove a ticket ID
+5. Undo the last ticket change
+0. Go back
+Choose an option: 
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
+0. Exit
+Choose an option: 
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Enter attendee ID (for example 3): Queued Maria Reyes (PRIORITY).
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: Admitted Maria Reyes (PRIORITY).
+
+1. Queue an attendee by ID
+2. Admit the next attendee
+3. View attendee activity
+0. Go back
+Choose an option: 
+1. Show BFS visit order
+2. Show DFS visit order
+3. Suggest a crowd-aware route
+4. Log an incident
+5. Handle the next incident
+6. Manage events
+7. Manage attendees
+8. Manage tickets
+9. Manage admission
+10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: Zone: Description: Severity (Critical, High, Medium, Low): Report time (for example 2026-12-09T09:30): Logged INC-1.
 
@@ -280,6 +485,7 @@ Choose an option: Zone: Description: Severity (Critical, High, Medium, Low): Rep
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: Zone: Description: Severity (Critical, High, Medium, Low): Report time (for example 2026-12-09T09:30): Logged INC-2.
 
@@ -293,6 +499,7 @@ Choose an option: Zone: Description: Severity (Critical, High, Medium, Low): Rep
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: Handling INC-2 (High) at Lobby: Blocked walkway
 
@@ -306,6 +513,7 @@ Choose an option: Handling INC-2 (High) at Lobby: Blocked walkway
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: Handling INC-1 (Low) at Gate: Spill
 
@@ -319,6 +527,7 @@ Choose an option: Handling INC-1 (Low) at Gate: Spill
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: No incidents are waiting.
 
@@ -332,5 +541,6 @@ Choose an option: No incidents are waiting.
 8. Manage tickets
 9. Manage admission
 10. Register an attendee
+11. Run sorting benchmark
 0. Exit
 Choose an option: 
