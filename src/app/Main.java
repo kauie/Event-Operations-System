@@ -1,5 +1,6 @@
 package app;
 
+import data.SampleData;
 import graph.RouteHeuristic;
 import graph.VenueGraph;
 import java.util.ArrayList;
@@ -8,8 +9,11 @@ import java.util.Scanner;
 import model.Attendee;
 import model.Event;
 import model.Incident;
+import model.Zone;
 
 public class Main {
+    private static final String ROUTE_DESTINATION = "General Area";
+
     public static void main(String[] args) {
         VenueGraph venue = createDemoVenue();
         IncidentQueue incidents = new IncidentQueue();
@@ -80,19 +84,27 @@ public class Main {
     }
 
     private static VenueGraph createDemoVenue() {
-        // Build two routes from Gate to Hall.
         VenueGraph venue = new VenueGraph();
+
+        // Load the shared admission zones. Add public spaces for the venue map.
+        for (Zone zone : SampleData.createZones()) {
+            venue.addZone(zone.getName());
+        }
         venue.addZone("Gate");
         venue.addZone("Lobby");
         venue.addZone("Cafe");
         venue.addZone("Patio");
-        venue.addZone("Hall");
 
+        // Two public routes lead from Gate to the General Area.
         venue.connectZones("Gate", "Lobby");
-        venue.connectZones("Lobby", "Hall");
+        venue.connectZones("Lobby", ROUTE_DESTINATION);
         venue.connectZones("Gate", "Cafe");
         venue.connectZones("Cafe", "Patio");
-        venue.connectZones("Patio", "Hall");
+        venue.connectZones("Patio", ROUTE_DESTINATION);
+
+        // The restricted areas branch off the public routes.
+        venue.connectZones("Lobby", "Priority Area");
+        venue.connectZones(ROUTE_DESTINATION, "VIP Area");
         return venue;
     }
 
@@ -100,8 +112,8 @@ public class Main {
         HashMap<String, Integer> crowdLevels = new HashMap<>();
         crowdLevels.put("Lobby", 3);
 
-        ArrayList<String> shortestRoute = venue.breadthFirstRoute("Gate", "Hall");
-        ArrayList<String> quietRoute = venue.crowdAwareRoute("Gate", "Hall", crowdLevels);
+        ArrayList<String> shortestRoute = venue.breadthFirstRoute("Gate", ROUTE_DESTINATION);
+        ArrayList<String> quietRoute = venue.crowdAwareRoute("Gate", ROUTE_DESTINATION, crowdLevels);
 
         System.out.println("Shortest by walkways: " + shortestRoute);
         System.out.println("Crowd-aware route: " + quietRoute);

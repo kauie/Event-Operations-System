@@ -26,8 +26,10 @@ $transcript = $output -join "`n"
 $checks = @(
     @{
         Name = 'Venue navigation and crowd-aware route'
-        Messages = @('[Gate, Lobby, Cafe, Hall, Patio]', '[Gate, Lobby, Hall, Patio, Cafe]',
-            'Crowd-aware route: [Gate, Cafe, Patio, Hall]', 'Crowd-aware score: 3')
+        Messages = @('[Gate, Lobby, Cafe, General Area, Priority Area, Patio, VIP Area]',
+            '[Gate, Lobby, General Area, Patio, Cafe, VIP Area, Priority Area]',
+            'Shortest by walkways: [Gate, Lobby, General Area]',
+            'Crowd-aware route: [Gate, Cafe, Patio, General Area]', 'Crowd-aware score: 3')
     }
     @{
         Name = 'Ticket changes and stack undo'

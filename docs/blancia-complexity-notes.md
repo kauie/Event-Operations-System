@@ -17,8 +17,8 @@ Let V be the number of zones and E the number of walkways. Hash-map and hash-set
 
 Each walkway contributes one point, plus the crowd level of the zone being entered. The sample assumes nonnegative crowd levels. When there is no crowd reading for a zone, the app uses zero.
 
-- With Lobby set to crowd level 3, the two-walkway route from Gate through Lobby to Hall costs 5 points.
-- The three-walkway route from Gate through Cafe and Patio to Hall costs 3 points.
+- With Lobby set to crowd level 3, the two-walkway route from Gate through Lobby to General Area costs 5 points.
+- The three-walkway route from Gate through Cafe and Patio to General Area costs 3 points.
 - BFS chooses the route with the fewest walkways. The crowd-aware search chooses the route with the lowest score under the current inputs.
 
 The score uses a snapshot of crowd levels, which may change during an event. Each walkway has the same base cost, so the result does not account for different walking distances or speeds. It also treats a missing crowd level as zero, which can make an unmeasured zone look quieter than it is.

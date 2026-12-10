@@ -20,7 +20,7 @@ Console transcript
 9. Manage admission
 10. Register an attendee
 0. Exit
-Choose an option: [Gate, Lobby, Cafe, Hall, Patio]
+Choose an option: [Gate, Lobby, Cafe, General Area, Priority Area, Patio, VIP Area]
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -33,7 +33,7 @@ Choose an option: [Gate, Lobby, Cafe, Hall, Patio]
 9. Manage admission
 10. Register an attendee
 0. Exit
-Choose an option: [Gate, Lobby, Hall, Patio, Cafe]
+Choose an option: [Gate, Lobby, General Area, Patio, Cafe, VIP Area, Priority Area]
 
 1. Show BFS visit order
 2. Show DFS visit order
@@ -46,8 +46,8 @@ Choose an option: [Gate, Lobby, Hall, Patio, Cafe]
 9. Manage admission
 10. Register an attendee
 0. Exit
-Choose an option: Shortest by walkways: [Gate, Lobby, Hall]
-Crowd-aware route: [Gate, Cafe, Patio, Hall]
+Choose an option: Shortest by walkways: [Gate, Lobby, General Area]
+Crowd-aware route: [Gate, Cafe, Patio, General Area]
 Crowd-aware score: 3
 
 1. Show BFS visit order
