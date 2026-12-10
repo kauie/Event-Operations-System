@@ -1,37 +1,43 @@
 # Event Operations System
 
-Team 11's Java project for ticket inventory, attendee registration, general and VIP admission, venue navigation, and incident logging.
+Team 11's Java console app for venue navigation, event and attendee records, ticket IDs, admission, and incident reports. The app loads sample records at startup.
 
 ## Run the app
 
-Use JDK 11 or newer. Open PowerShell in the project folder and run:
+Use JDK 11 or newer. Open PowerShell in the root of your Git clone and run:
 
 ```powershell
-$sources = Get-ChildItem -Path src,test -Recurse -File -Filter '*.java' |
-    Where-Object { $_.FullName -notlike '*\out\*' } |
-    Select-Object -ExpandProperty FullName
-
+$sources = git ls-files -- '*.java'
 javac --release 11 -d out $sources
 java -cp out app.Main
 ```
 
-Choose `1` or `2` to compare BFS and DFS. Choose `3` to see how crowding can change the suggested route. Use `4` to log an incident and `5` to handle the highest-priority report. Choose `0` to exit.
+## Quick demo
+
+| Main-menu option | What to try |
+| --- | --- |
+| `1` or `2` | Compare BFS and DFS visit orders starting at Gate. |
+| `3` | Compare two routes from Gate to General Area. The shortest route goes through Lobby. The crowd-aware route goes through Cafe and Patio. |
+| `4` and `5` | Log an incident and handle the highest-priority report. For a sample report time, enter `2026-12-10T09:30`. |
+| `6` or `7` | Sort and search event or attendee records by ID. Try event `2` for Science Convention or attendee `1` for Alex Santos. |
+| `8` | List or find ticket IDs, add or remove an ID, and undo the last ticket change. |
+| `9` | Queue attendee `3`, then attendee `1`. Admit twice to see Alex (VIP) enter before John (general admission). Use option `3` inside the admission menu to view activity. |
+| `10` | Register an attendee. Use a new attendee ID and a ticket ID that has not already been assigned. |
+| `11` | Run the sorting benchmark across five algorithms, three input sizes, and three input conditions. |
+
+Choose `0` to go back from a submenu or exit from the main menu.
 
 ## Run the tests
 
-After compiling, run:
+After compiling, run the console test and the sample-data and algorithm tests:
 
 ```powershell
-java -cp out graph.VenueGraphTest
-java -cp out graph.RouteHeuristicTest
-java -cp out app.IncidentQueueTest
+.\test\ConsoleFlowTest.ps1
+java -cp out data.SampleDataTest
 java -cp out AlgoTests
 ```
 
-## Run the sorting benchmark
-
-```powershell
-java -cp out bench.BenchmarkRunner
-```
-
-See [benchmark results](docs/benchmark_results.md) for the recorded timings.
+- [Console test evidence](docs/blancia-console-test-results.txt)
+- [Complexity and benchmark report](docs/complexity_and_benchmark_report.md)
+- [Venue routing and complexity notes](docs/blancia-complexity-notes.md)
+- [Benchmark timings](docs/benchmark_results.md)

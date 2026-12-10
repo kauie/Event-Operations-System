@@ -1,5 +1,6 @@
 package app;
 
+import bench.BenchmarkRunner;
 import data.SampleData;
 import graph.RouteHeuristic;
 import graph.VenueGraph;
@@ -36,6 +37,7 @@ public class Main {
             System.out.println("8. Manage tickets");
             System.out.println("9. Manage admission");
             System.out.println("10. Register an attendee");
+            System.out.println("11. Run sorting benchmark");
             System.out.println("0. Exit");
             System.out.print("Choose an option: ");
 
@@ -73,10 +75,14 @@ public class Main {
             } else if (choice.equals("10")) {
                 // Keep the updated records for both search and admission.
                 attendees = AttendeeMenu.registerAttendee(input, attendees);
+            } else if (choice.equals("11")) {
+                // Run the same benchmark that can be launched from PowerShell.
+                System.out.println("Running the sorting benchmark. This may take a moment.");
+                BenchmarkRunner.main(new String[0]);
             } else if (choice.equals("0")) {
                 break;
             } else {
-                System.out.println("Please enter a number from 0 to 10.");
+                System.out.println("Please enter a number from 0 to 11.");
             }
         }
 
