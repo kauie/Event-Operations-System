@@ -7,14 +7,14 @@ $evidencePath = Join-Path $docsFolder 'blancia-console-test-results.txt'
 # Each line is one menu choice or answer, as if typed into the console.
 $answers = @(
     '1', '2', '3',
-    '8', '3', '104', '4', '2', '5', '5', '1', '3', '4', '0',
-    '10', '4', 'Dina Flores', '4', '3',
-    '7', '1', '5', '4', '4', '0',
+    '8', '3', '104', '4', '2', '5', '5', '1', '3', '21', '0',
+    '10', '21', 'Dina Flores', '21', '3',
+    '7', '1', '5', '4', '21', '0',
     '6', '1', '5', '4', '2', '0',
-    '9', '1', '3', '1', '4', '2', '2', '3', '4', '2', '0',
-    '10', '5', 'Test Missing Ticket', '999',
-    '10', '5', 'Test Duplicate Ticket', '04',
-    '7', '2', '5', '0',
+    '9', '1', '3', '1', '21', '2', '2', '3', '21', '2', '0',
+    '10', '22', 'Test Missing Ticket', '999',
+    '10', '22', 'Test Duplicate Ticket', '021',
+    '7', '2', '22', '0',
     '9', '1', '2', '0',
     '8', '4', '2', '0',
     '9', '2', '1', '2', '0',
@@ -24,7 +24,7 @@ $answers = @(
     '4', '',
     '5',
     '4', 'Gate', 'Spill', 'Low', '2026-12-10T09:00',
-    '4', 'General Area', 'Blocked walkway', 'High', '2026-12-10T09:30',
+    '4', 'General Area A', 'Blocked walkway', 'High', '2026-12-10T09:30',
     '5', '5', '5', '0'
 )
 
@@ -37,24 +37,24 @@ $transcript = $output -join "`n"
 $checks = @(
     @{
         Name = 'Venue navigation and crowd-aware route'
-        Messages = @('[Gate, Lobby, Cafe, General Area, Priority Area, Patio, VIP Area]',
-            '[Gate, Lobby, General Area, Patio, Cafe, VIP Area, Priority Area]',
-            'Shortest by walkways: [Gate, Lobby, General Area]',
-            'Crowd-aware route: [Gate, Cafe, Patio, General Area]', 'Crowd-aware score: 3')
+        Messages = @('[Gate, Lobby, Cafe, General Area A, Priority Area A, Patio, VIP Area A, General Area B, Priority Area B, VIP Area B]',
+            '[Gate, Lobby, General Area A, Patio, Cafe, General Area B, Priority Area B, VIP Area B, VIP Area A, Priority Area A]',
+            'Shortest by walkways: [Gate, Lobby, General Area A]',
+            'Crowd-aware route: [Gate, Cafe, Patio, General Area A]', 'Crowd-aware score: 3')
     }
     @{
         Name = 'Ticket changes and stack undo'
         Messages = @('Added ticket ID 104.', 'Removed ticket ID 2.',
-            'Restored ticket ID 2.', 'Undid addition of ticket ID 104.', '[1, 2, 3]', 'Added ticket ID 4.')
+            'Restored ticket ID 2.', 'Undid addition of ticket ID 104.', '[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]', 'Added ticket ID 21.')
     }
     @{
         Name = 'Attendee registration, sorting, and searching'
-        Messages = @('Registered Dina Flores (4).',
-            '1 - Alex Santos', '4 - Dina Flores', 'Found: Dina Flores')
+        Messages = @('Registered Dina Flores (21).',
+            '1 - Alex Santos', '21 - Dina Flores', 'Found: Dina Flores')
     }
     @{
         Name = 'Event sorting and searching'
-        Messages = @('1 - Technology Expo', '2 - Science Convention', '3 - Programming Workshop', 'Found: Science Convention')
+        Messages = @('1 - Technology Expo', '2 - Science Convention', '3 - Programming Workshop', '4 - Innovation Summit', 'Found: Science Convention')
     }
     @{
         Name = 'VIP and general admission, with attendee activity'
@@ -80,7 +80,7 @@ $checks = @(
     }
     @{
         Name = 'Incident priority and empty queue'
-        Messages = @('Handling INC-2 (High) at General Area', 'Handling INC-1 (Low) at Gate', 'No incidents are waiting.')
+        Messages = @('Handling INC-2 (High) at General Area A', 'Handling INC-1 (Low) at Gate', 'No incidents are waiting.')
     }
 )
 
