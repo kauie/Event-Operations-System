@@ -142,7 +142,7 @@ public class Main {
         }
 
         String description = readLine(input, "Description: ");
-        String severity = readLine(input, "Severity (Critical, High, Medium, Low): ");
+        String severity = readLine(input, "Severity (High Critical, Critical, High, Medium, Low): ");
         String time = readLine(input, "Report time (for example 2026-12-09T09:30): ");
 
         try {
