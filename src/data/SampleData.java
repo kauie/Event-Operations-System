@@ -73,6 +73,7 @@ public class SampleData {
         attendees.add(new Attendee("18", "Lily Gonzales", "18", AttendeeType.PRIORITY, "REGISTERED"));
         attendees.add(new Attendee("19", "Henry Diaz", "19", AttendeeType.GENERAL, "REGISTERED"));
         attendees.add(new Attendee("20", "Zoe Ramirez", "20", AttendeeType.GENERAL, "REGISTERED"));
+        attendees.add(new Attendee("21", "Marian Ando", "Lapu-Lapu City", "UNREGISTERED"));
 
         return attendees;
     }
